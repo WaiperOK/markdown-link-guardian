@@ -3,16 +3,41 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "markdown-local-link-checker"
-version = "0.1.0"
-description = "Check Markdown files for broken local (relative) links."
+name = "markdown-link-guardian"
+version = "0.2.0"
+description = "Detect broken local links in Markdown trees before docs are published."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+authors = [{name = "Ruslan"}]
+keywords = ["cli", "python", "developer-tools"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
+]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/WaiperOK/markdown-link-guardian"
+Issues = "https://github.com/WaiperOK/markdown-link-guardian/issues"
+
 [project.scripts]
-markdown-local-link-checker = "markdown_local_link_checker.cli:main"
+markdown-link-guardian = "markdown_local_link_checker.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
